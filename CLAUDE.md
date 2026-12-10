@@ -12,12 +12,12 @@
 
 ## 教學方式（每次都要遵守）
 
-1. **一次只教一課**，不要預先產生後面的課程
+1. 第 4～11 課的範例與練習骨架已於 2026-12-10 依學習者要求一次產生完畢（取代原本「一次只教一課」）；學習者仍是**一課一課學**，review 時只看當下這一課
 2. **先解釋為什麼這樣設計**，再給程式碼
 3. 程式碼加**中文註解**；遇到 Go 特有觀念時，**用 Python 寫法對照**
 4. 每課都要說明這個觀念在 nas-doc-search 專案的**哪裡會用到**
-5. 範例程式由學習者**自己動手輸入**；Claude 先在 scratchpad 驗證範例能編譯、能執行，不直接寫進學習者的資料夾
-6. 每課最後留一題**練習題**，讓學習者自己寫，寫完貼回來 review
+5. 範例直接寫進 `lessonNN`；練習 `exerciseNN` 只放題目、預期輸出和可編譯的骨架，**不寫解答**。新增或修改前都先在 scratchpad 驗證（含用解答確認預期輸出正確）
+6. 每課一題**練習題**（題目在 `exerciseNN/main.go` 開頭），學習者自己寫，寫完貼回來 review
 7. Review 時要實際執行 `go run`、`go vet ./...`、`gofmt -l .`，並指出：
    - 有沒有符合題目要求
    - 不符合 Go 慣例的地方（命名、多餘的轉型、格式）
@@ -30,6 +30,7 @@
 
 ```
 D:\learn go\
+  README.md             ← 學習進度（唯一來源）
   CLAUDE.md
   go-basics\            ← 課程模組（module 名稱：gobasics）
     go.mod
@@ -45,21 +46,23 @@ D:\learn go\
 
 ## 課程路線
 
-| 課 | 主題 | 對應專案用途 | 狀態 |
-|---|---|---|---|
-| 01 | 程式結構、變數、型別、零值、常數、fmt | 一切的基礎 | ✅ 完成 |
-| 02 | if / for / switch | 依副檔名分派、切 chunk、失敗重試 | ✅ 完成 |
-| 03 | slice、map、range | 存檔案清單、hash 對照表 | ⏳ 進行中（等練習題） |
-| 04 | 函式、多回傳值、error 處理 | 「錯誤一律處理」的規範 | 未開始 |
-| 05 | struct、method、pointer | 定義 `File{Path, Size, ModTime}` | 未開始 |
-| 06 | interface | `Extractor` 介面設計 | 未開始 |
-| 07 | package、大小寫匯出、專案結構 | `internal/store`、`internal/watcher` 拆分 | 未開始 |
-| 08 | 檔案操作、`filepath.WalkDir`、`filepath.Join` | 階段 1 的資料夾掃描 | 未開始 |
-| 09 | goroutine、channel、`sync.WaitGroup` | 限制 worker 數量的任務佇列 | 未開始 |
-| 10 | `net/http`、JSON | `GET /files` API | 未開始 |
-| 11 | testing | 評估工具、程式品質 | 未開始 |
+> 進度的唯一來源是 [README.md](README.md) 的「學習進度」表；每完成一題練習就更新那裡，下表只列路線，不再記狀態。
 
-每完成一課，更新上表的「狀態」欄，並在下方「學習紀錄」補充重點。
+| 課 | 主題 | 對應專案用途 |
+|---|---|---|
+| 01 | 程式結構、變數、型別、零值、常數、fmt | 一切的基礎 |
+| 02 | if / for / switch | 依副檔名分派、切 chunk、失敗重試 |
+| 03 | slice、map、range | 存檔案清單、hash 對照表 |
+| 04 | 函式、多回傳值、error 處理 | 「錯誤一律處理」的規範 |
+| 05 | struct、method、pointer | 定義 `File{Path, Size, ModTime}` |
+| 06 | interface | `Extractor` 介面設計 |
+| 07 | package、大小寫匯出、專案結構 | `internal/store`、`internal/watcher` 拆分 |
+| 08 | 檔案操作、`filepath.WalkDir`、`filepath.Join` | 階段 1 的資料夾掃描 |
+| 09 | goroutine、channel、`sync.WaitGroup` | 限制 worker 數量的任務佇列 |
+| 10 | `net/http`、JSON | `GET /files` API |
+| 11 | testing | 評估工具、程式品質 |
+
+每完成一課，更新 README.md 的進度表，並在下方「學習紀錄」補充重點。
 
 ## 學習紀錄
 
